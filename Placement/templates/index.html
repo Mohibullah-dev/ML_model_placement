@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Placement Predictor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            text-align: center;
+            padding: 50px;
+        }
+
+        h2 {
+            color: #1e3a8a;
+        }
+
+        p.description {
+            width: 60%;
+            margin: 0 auto 30px auto;
+            font-size: 16px;
+            color: #555;
+        }
+
+        form {
+            display: inline-block;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group label {
+            width: 80px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            flex: 1;
+        }
+
+        .form-group img {
+            width: 50px;
+            margin-left: 10px;
+        }
+
+        button {
+            background-color: #1e40af;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #2563eb;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        h3.result {
+            margin-top: 30px;
+            color: #065f46;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Placement Prediction</h2>
+
+<p class="description">
+    Ye ek classification problem hai jisme hum predict karte hain ki student ka placement hoga ya nahi based on CGPA aur IQ. 
+    Input fields me apne values daale aur Predict button dabaye.
+</p>
+
+<form action="/predict" method="post">
+    <div class="form-group">
+        <label>CGPA:</label>
+        <input type="text" name="cgpa" required>
+        <img src="https://cdn-icons-png.flaticon.com/512/3448/3448337.png" alt="CGPA icon">
+    </div>
+
+    <div class="form-group">
+        <label>IQ:</label>
+        <input type="text" name="iq" required>
+        <img src="https://cdn-icons-png.flaticon.com/512/2910/2910763.png" alt="IQ icon">
+    </div>
+
+    <button type="submit">Predict</button>
+</form>
+
+<h3 class="result">Result: {{ prediction }}</h3>
+
+</body>
+</html>
